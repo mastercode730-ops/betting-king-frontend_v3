@@ -4,6 +4,9 @@ import { WHATSAPP_URL, REDDY_URL } from "../../lib/constants";
 export const metadata = {
   title: "Disclaimer & Legal Warning | Satta King Live",
   description: "Official Disclaimer and Legal Notice regarding informational use, gambling risks, and jurisdictional compliance for Satta King Live.",
+  alternates: {
+    canonical: "/disclaimer",
+  },
 };
 
 export default function DisclaimerPage() {
@@ -13,7 +16,7 @@ export default function DisclaimerPage() {
         <Link href="/" className="burger" style={{ textDecoration: "none", color: "var(--gold)", fontSize: "18px" }}>
           ← Home
         </Link>
-        <span className="title">DISCLAIMER &amp; WARNING</span>
+        <h1 className="title" style={{ margin: 0, padding: 0 }}>DISCLAIMER &amp; WARNING</h1>
         <div style={{ marginLeft: "auto", display: "flex", gap: "8px" }}>
           <a
             href={REDDY_URL}

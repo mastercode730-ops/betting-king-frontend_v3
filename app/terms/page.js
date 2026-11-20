@@ -4,6 +4,9 @@ import { WHATSAPP_URL, REDDY_URL } from "../../lib/constants";
 export const metadata = {
   title: "Terms and Conditions | Satta King Live",
   description: "Terms and Conditions governing the use of Satta King Live website, results scoreboard, and archive services.",
+  alternates: {
+    canonical: "/terms",
+  },
 };
 
 export default function TermsPage() {
@@ -13,7 +16,7 @@ export default function TermsPage() {
         <Link href="/" className="burger" style={{ textDecoration: "none", color: "var(--gold)", fontSize: "18px" }}>
           ← Home
         </Link>
-        <span className="title">TERMS &amp; CONDITIONS</span>
+        <h1 className="title" style={{ margin: 0, padding: 0 }}>TERMS &amp; CONDITIONS</h1>
         <div style={{ marginLeft: "auto", display: "flex", gap: "8px" }}>
           <a
             href={REDDY_URL}

@@ -170,7 +170,7 @@ export default function HomePage() {
       {/* ── STICKY APP BAR ── */}
       <header className="appbar">
         <span className="burger">&#9776;</span>
-        <span className="title">SATTA KING LIVE</span>
+        <h1 className="title" style={{ margin: 0, padding: 0 }}>SATTA KING LIVE</h1>
         <div style={{ marginLeft: "auto", display: "flex", gap: "8px" }}>
           <a
             href={REDDY_URL}

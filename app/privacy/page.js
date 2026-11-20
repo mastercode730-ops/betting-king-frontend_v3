@@ -4,6 +4,9 @@ import { WHATSAPP_URL, REDDY_URL } from "../../lib/constants";
 export const metadata = {
   title: "Privacy Policy | Satta King Live",
   description: "Read the Privacy Policy for Satta King Live to understand how we handle visitor data, cookies, analytics, and security.",
+  alternates: {
+    canonical: "/privacy",
+  },
 };
 
 export default function PrivacyPolicyPage() {
@@ -13,7 +16,7 @@ export default function PrivacyPolicyPage() {
         <Link href="/" className="burger" style={{ textDecoration: "none", color: "var(--gold)", fontSize: "18px" }}>
           ← Home
         </Link>
-        <span className="title">PRIVACY POLICY</span>
+        <h1 className="title" style={{ margin: 0, padding: 0 }}>PRIVACY POLICY</h1>
         <div style={{ marginLeft: "auto", display: "flex", gap: "8px" }}>
           <a
             href={REDDY_URL}
