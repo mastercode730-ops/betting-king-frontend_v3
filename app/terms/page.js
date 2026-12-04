@@ -108,6 +108,8 @@ export default function TermsPage() {
           <div className="legal-footer-nav">
             <Link href="/" className="app-btn">← Back to Live Results</Link>
             <div className="legal-links-inline">
+              <Link href="/blog">Editorial Blog</Link>
+              <span>•</span>
               <Link href="/privacy">Privacy Policy</Link>
               <span>•</span>
               <Link href="/disclaimer">Disclaimer</Link>

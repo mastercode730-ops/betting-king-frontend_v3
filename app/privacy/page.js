@@ -110,6 +110,8 @@ export default function PrivacyPolicyPage() {
           <div className="legal-footer-nav">
             <Link href="/" className="app-btn">← Back to Live Results</Link>
             <div className="legal-links-inline">
+              <Link href="/blog">Editorial Blog</Link>
+              <span>•</span>
               <Link href="/terms">Terms &amp; Conditions</Link>
               <span>•</span>
               <Link href="/disclaimer">Disclaimer</Link>

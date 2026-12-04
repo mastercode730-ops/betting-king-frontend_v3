@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { WHATSAPP_URL, WHATSAPP_NUMBER, REDDY_URL } from "../lib/constants";
 import InfoSection from "../components/InfoSection";
+import { BLOG_POSTS } from "../lib/blogs";
 
 const MONTH_NAMES = [
   "January",
@@ -451,6 +452,49 @@ export default function HomePage() {
         {/* ── INFORMATIONAL & EDUCATIONAL GUIDE SECTION (WITH LANGUAGE TOGGLE) ── */}
         <InfoSection />
 
+        {/* ── EDITORIAL & CONSUMER AWARENESS ARTICLES ── */}
+        <section className="home-editorial-section" aria-label="Editorial Articles">
+          <div className="section-heading" style={{ marginTop: 32 }}>
+            <span>📰 EDITORIAL &amp; GUIDES</span>
+            <Link href="/blog" className="home-editorial-all-link">
+              View all →
+            </Link>
+          </div>
+          <div className="home-editorial-grid">
+            {BLOG_POSTS.map((post) => (
+              <article key={post.slug} className="home-editorial-card">
+                <Link href={`/${post.slug}`} className="home-editorial-thumb-wrap">
+                  <img
+                    src={post.image.src}
+                    alt={post.image.alt}
+                    width={post.image.width}
+                    height={post.image.height}
+                    loading="lazy"
+                    decoding="async"
+                    className="home-editorial-thumb"
+                  />
+                </Link>
+                <div className="home-editorial-body">
+                  <div className="home-editorial-meta">
+                    <span>{post.category}</span>
+                    <span>•</span>
+                    <time dateTime={post.publishedDate}>{post.publishedDateDisplay}</time>
+                    <span>•</span>
+                    <span>{post.readTime}</span>
+                  </div>
+                  <h3 className="home-editorial-title">
+                    <Link href={`/${post.slug}`}>{post.title}</Link>
+                  </h3>
+                  <p className="home-editorial-desc">{post.metaDescription}</p>
+                  <Link href={`/${post.slug}`} className="blog-read-more">
+                    Read article →
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
         {/* ── APP FOOTER ── */}
         <footer className="app-footer">
           <p style={{ color: "var(--dim)", marginBottom: 12 }}>
@@ -467,6 +511,8 @@ export default function HomePage() {
             </a>
           </div>
           <div className="footer-legal-links">
+            <Link href="/blog">Editorial Blog</Link>
+            <span className="sep">•</span>
             <Link href="/privacy">Privacy Policy</Link>
             <span className="sep">•</span>
             <Link href="/terms">Terms &amp; Conditions</Link>
