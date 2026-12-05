@@ -1,0 +1,14 @@
+# Fast Matka Satta (https://fastmatkasatta.com)
+
+> Informational live results tracker, historical monthly charts, and consumer-awareness editorial portal covering Gali, Desawar, Faridabad, Ghaziabad, Delhi Bazar, and Shree Ganesh schedules in India.
+
+## Key Pages
+- [Home & Live Results](https://fastmatkasatta.com/): Real-time daily schedule and historical monthly result charts for Desawar, Gali, Faridabad, and Ghaziabad.
+- [Editorial & Consumer Awareness Blog](https://fastmatkasatta.com/blog): Verified journalism and safety guides on digital verification, cyber-fraud awareness, and online information accuracy.
+- [Sitemap](https://fastmatkasatta.com/sitemap.xml): Full XML index of pages and editorial articles.
+- [Privacy Policy](https://fastmatkasatta.com/privacy): Data privacy and analytics policy.
+- [Terms & Conditions](https://fastmatkasatta.com/terms): Website terms of informational use.
+- [Disclaimer](https://fastmatkasatta.com/disclaimer): 18+ informational-only disclaimer.
+
+## Editorial Policy
+All editorial articles on fastmatkasatta.com are informational journalism intended for public awareness. The site does not operate gambling, wagering, or prediction services.

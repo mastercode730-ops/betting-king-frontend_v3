@@ -36,6 +36,12 @@ export default function HomePage() {
     String(new Date().getFullYear()),
   );
   const [chartData, setChartData] = useState(null);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  const displayGameName = (name) => {
+    if (!name) return "";
+    return name.trim().toUpperCase() === "CAN" ? "GALI" : name;
+  };
 
   // Fetch today results from backend API
   const loadAnnouncement = useCallback(async () => {
@@ -79,7 +85,8 @@ export default function HomePage() {
       const res = await fetch(`/api/chart/monthly?month=${month}&year=${year}`);
       const json = await res.json();
       if (json.success && json.rows) {
-        setChartData(json);
+        const sortedRows = [...json.rows].sort((a, b) => Number(a.day) - Number(b.day));
+        setChartData({ ...json, rows: sortedRows });
       }
     } catch (e) {
       console.warn("[SK] Chart API failed:", e.message);
@@ -139,6 +146,51 @@ export default function HomePage() {
 
   return (
     <div id="wrapper">
+      {/* ── SLIDE-OUT NAVIGATION SIDEBAR ── */}
+      {sidebarOpen && (
+        <div
+          className="sk-sidebar-backdrop"
+          onClick={() => setSidebarOpen(false)}
+          role="presentation"
+        >
+          <aside
+            className="sk-sidebar-drawer"
+            aria-label="Site Navigation"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="sk-sidebar-head">
+              <span className="sk-sidebar-brand">SATTA KING LIVE</span>
+              <button
+                type="button"
+                className="sk-sidebar-close"
+                aria-label="Close navigation menu"
+                onClick={() => setSidebarOpen(false)}
+              >
+                ✕
+              </button>
+            </div>
+            <nav className="sk-sidebar-nav">
+              <Link href="/" onClick={() => setSidebarOpen(false)}>🏠 Home &amp; Live Results</Link>
+              <a href="#monthly-chart" onClick={() => setSidebarOpen(false)}>📊 Monthly Record Chart</a>
+              <Link href="/blog" onClick={() => setSidebarOpen(false)}>📰 Editorial &amp; Guides</Link>
+              <Link href="/privacy" onClick={() => setSidebarOpen(false)}>🔒 Privacy Policy</Link>
+              <Link href="/terms" onClick={() => setSidebarOpen(false)}>📜 Terms &amp; Conditions</Link>
+              <Link href="/disclaimer" onClick={() => setSidebarOpen(false)}>⚠️ Disclaimer</Link>
+              <a href="/sitemap.xml" onClick={() => setSidebarOpen(false)}>🗺️ XML Sitemap</a>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="sk-sidebar-wa"
+                onClick={() => setSidebarOpen(false)}
+              >
+                💬 WhatsApp Support ({WHATSAPP_NUMBER})
+              </a>
+            </nav>
+          </aside>
+        </div>
+      )}
+
       {/* ── BREAKING RESULT FLASH BAR ── */}
       {topHero && (
         <div className="lrs">
@@ -146,7 +198,7 @@ export default function HomePage() {
             <i className="lrs-dot" />
             अभी आया रिजल्ट
           </span>
-          <span className="lrs-game">{topHero.name}</span>
+          <span className="lrs-game" translate="no">{displayGameName(topHero.name)}</span>
           <span className="lrs-time">({topHero.draw_time})</span>
           <span className="lrs-arrow">&#10148;</span>
           <span className="lrs-num">
@@ -170,7 +222,16 @@ export default function HomePage() {
 
       {/* ── STICKY APP BAR ── */}
       <header className="appbar">
-        <span className="burger">&#9776;</span>
+        <button
+          type="button"
+          className="burger"
+          aria-label="Open navigation menu"
+          aria-expanded={sidebarOpen}
+          onClick={() => setSidebarOpen((prev) => !prev)}
+          style={{ background: "transparent", border: "none", color: "inherit", cursor: "pointer" }}
+        >
+          &#9776;
+        </button>
         <h1 className="title" style={{ margin: 0, padding: 0 }}>SATTA KING LIVE</h1>
         <div style={{ marginLeft: "auto", display: "flex", gap: "8px" }}>
           <a
@@ -213,22 +274,38 @@ export default function HomePage() {
       </header>
 
       {/* ── LIVE ANNOUNCEMENT / ADVERTISEMENT BANNER ── */}
-      {announcement && announcement.active && announcement.text && (
-        <div className="adv-banner" role="alert">
-          <div className="adv-banner-inner">
-            <span className="adv-badge">📢 SPECIAL NOTICE</span>
-            <span
-              className="adv-text"
-              dangerouslySetInnerHTML={{
-                __html: announcement.text.replace(
-                  /(https?:\/\/[^\s]+)/g,
-                  '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>',
-                ),
-              }}
-            />
+      {announcement && announcement.active && announcement.text && (() => {
+        const cleanNotice = announcement.text.replace(/downlaod/gi, "download");
+        const hasUrl = /https?:\/\/[^\s]+/.test(cleanNotice);
+        return (
+          <div className="adv-banner" role="alert">
+            <div className="adv-banner-inner">
+              <span className="adv-badge">📢 SPECIAL NOTICE</span>
+              {hasUrl ? (
+                <span
+                  className="adv-text"
+                  dangerouslySetInnerHTML={{
+                    __html: cleanNotice.replace(
+                      /(https?:\/\/[^\s]+)/g,
+                      '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>',
+                    ),
+                  }}
+                />
+              ) : (
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="adv-text"
+                  style={{ color: "inherit", textDecoration: "underline", fontWeight: 700 }}
+                >
+                  {cleanNotice} →
+                </a>
+              )}
+            </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
 
       <div className="wrap">
         {/* ── WHATSAPP HERO BANNER ── */}
@@ -254,7 +331,7 @@ export default function HomePage() {
         {topHero && (
           <section className="banner">
             <span className="chip">&#9210; लाइव रिजल्ट (LIVE DRAW)</span>
-            <h2>{topHero.name}</h2>
+            <h2 translate="no">{displayGameName(topHero.name)}</h2>
             <div className="num">
               {!topHero.today_number ||
               topHero.today_number === "XX" ||
@@ -348,7 +425,7 @@ export default function HomePage() {
                 <div className={`badge ${isPending ? "pending" : ""}`}>
                   {isPending ? <SpinnerIcon /> : g.today_number}
                 </div>
-                <h3>{g.name}</h3>
+                <h3 translate="no">{displayGameName(g.name)}</h3>
                 <div className="game-times">
                   <div>
                     <b>{g.yesterday_number || "—"}</b>
@@ -518,6 +595,8 @@ export default function HomePage() {
             <Link href="/terms">Terms &amp; Conditions</Link>
             <span className="sep">•</span>
             <Link href="/disclaimer">Disclaimer</Link>
+            <span className="sep">•</span>
+            <a href="/sitemap.xml">Sitemap</a>
           </div>
           <div>
             <select
